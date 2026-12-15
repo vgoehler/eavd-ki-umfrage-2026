@@ -12,7 +12,7 @@ Im Dezember 2026 haben die Studierenden der Lehrveranstaltung „Erhebung, Analy
 
 ## Stichprobe
 
-`r n_gestartet` Personen haben die Umfrage begonnen, `r n` haben sie abgeschlossen. Ausgewertet werden nur die abgeschlossenen Fragebögen.
+In der Veranstaltung waren `r ANWESEND` Personen anwesend. `r n_gestartet` davon haben die Umfrage begonnen (`r prozent(n_gestartet / ANWESEND)`), `r n` haben sie abgeschlossen (`r prozent(n / ANWESEND)`). Ausgewertet werden nur die abgeschlossenen Fragebögen.
 
 ```{r}
 #| label: tbl-studiengang

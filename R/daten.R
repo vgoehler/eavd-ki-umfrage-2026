@@ -14,6 +14,9 @@ suppressPackageStartupMessages({
 
 ROHDATEN <- "../results/results-survey512176.csv"
 
+# Anwesende in der Veranstaltung am 14.12.2026, in der die Umfrage lief.
+ANWESEND <- 44
+
 # Gruppen unter dieser Größe werden nicht einzeln ausgewiesen.
 MIN_GRUPPE <- 5
 
