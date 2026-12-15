@@ -304,11 +304,11 @@ kategorie_plot <- function(df, var, item, codes, xlab) {
   zaehl <- df |> count({{ var }}, .drop = FALSE) |> mutate(anteil = n / sum(n))
   names(zaehl)[1] <- "kat"
   marker <- zaehl |> filter(as.character(kat) %in% unname(codes[lehrender_wert(item)])) |>
-    mutate(x = anteil / 2)
+    mutate(x = if_else(anteil == 0, 0.04 * max(zaehl$anteil), anteil / 2))
   g <- ggplot(zaehl, aes(x = anteil, y = fct_rev(kat))) +
     geom_col(fill = FARBE, width = 0.7) +
     geom_text(aes(label = n), hjust = -0.4, size = 3.5, colour = "#666666") +
-    scale_x_continuous(labels = scales::label_percent(suffix = " %"), expand = expansion(mult = c(0, 0.12))) +
+    scale_x_continuous(labels = scales::label_percent(suffix = " %"), expand = expansion(mult = c(0.03, 0.12))) +
     labs(x = xlab, y = NULL)
   lehrender_marker(g, marker, aes(x = x, y = fct_rev(kat)))
 }
