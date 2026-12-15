@@ -1,0 +1,149 @@
+[
+  {
+    "objectID": "ailit.html",
+    "href": "ailit.html",
+    "title": "Wissenstest (AILIT-S)",
+    "section": "",
+    "text": "Der AILIT-S ist die Kurzform des KI-Wissenstests der TU München. Er hat zehn Aufgaben, jede ist richtig oder falsch. Der Testwert ist die Zahl der richtig gelösten Aufgaben. Die Sortieraufgabe (Nr. 5) zählt nur, wenn alle fünf Schritte an der richtigen Stelle stehen."
+  },
+  {
+    "objectID": "ailit.html#punkte",
+    "href": "ailit.html#punkte",
+    "title": "Wissenstest (AILIT-S)",
+    "section": "Punkte",
+    "text": "Punkte\nIm Mittel wurden 4,7 von 10 Aufgaben gelöst (Median 4,5, Spannweite 0 bis 9).\n\n\nCode\nverteilung &lt;- ailit_person |&gt; count(punkte) |&gt; tidyr::complete(punkte = 0:10, fill = list(n = 0))\nmarker &lt;- tibble(x = punkte_lehrender, y = 0) |&gt; filter(!is.na(x))\ng &lt;- ggplot(verteilung, aes(x = punkte, y = n)) +\n  geom_col(fill = FARBE, width = 0.8) +\n  scale_x_continuous(breaks = 0:10) +\n  scale_y_continuous(breaks = scales::breaks_pretty()) +\n  labs(x = \"richtig gelöste Aufgaben\", y = \"Personen\") +\n  theme(panel.grid.major.y = element_line(colour = \"#efefef\"), panel.grid.major.x = element_blank())\nlehrender_marker(g, marker, aes(x = x, y = y))\n\n\n\n\n\n\n\n\nAbbildung 1: Verteilung der Punkte im Wissenstest"
+  },
+  {
+    "objectID": "ailit.html#aufgaben",
+    "href": "ailit.html#aufgaben",
+    "title": "Wissenstest (AILIT-S)",
+    "section": "Aufgaben",
+    "text": "Aufgaben\n\n\nCode\naufgaben &lt;- ailit |&gt;\n  group_by(thema) |&gt;\n  summarise(anteil = mean(richtig), n = sum(richtig), .groups = \"drop\") |&gt;\n  mutate(thema = fct_rev(thema))\nggplot(aufgaben, aes(x = anteil, y = thema)) +\n  geom_col(fill = FARBE, width = 0.7) +\n  geom_text(aes(label = prozent(anteil)), hjust = -0.2, size = 3.5, colour = \"#666666\") +\n  scale_x_continuous(labels = scales::label_percent(suffix = \" %\"), limits = c(0, 1.1)) +\n  labs(x = \"Anteil richtig\", y = NULL)\n\n\n\n\n\n\n\n\nAbbildung 2: Anteil richtiger Lösungen je Aufgabe"
+  },
+  {
+    "objectID": "ailit.html#selbsteinschätzung-und-wissen",
+    "href": "ailit.html#selbsteinschätzung-und-wissen",
+    "title": "Wissenstest (AILIT-S)",
+    "section": "Selbsteinschätzung und Wissen",
+    "text": "Selbsteinschätzung und Wissen\nHier steht die Selbsteinschätzung (Mittelwert über alle acht MAILS-S-Aussagen) neben den Punkten im Wissenstest. Die Rangkorrelation nach Spearman beträgt ρ = -0,36 (n = 34, p = 0,04).\n\n\nCode\nmarker &lt;- tibble(x = mean(lehrender_zahl(MAILS_ITEMS$item)), y = punkte_lehrender) |&gt;\n  filter(!is.na(x), !is.na(y))\ng &lt;- ggplot(vergleich, aes(x = mails, y = punkte)) +\n  geom_count(colour = FARBE, alpha = 0.8) +\n  scale_size_area(max_size = 7, breaks = 1:3, name = \"Personen\") +\n  scale_x_continuous(limits = c(0, 10), breaks = 0:10) +\n  scale_y_continuous(limits = c(0, 10), breaks = 0:10) +\n  labs(x = \"Selbsteinschätzung MAILS-S (0 bis 10)\", y = \"Punkte im Wissenstest (0 bis 10)\") +\n  theme(panel.grid.major.y = element_line(colour = \"#efefef\"),\n        legend.title = element_text(colour = \"#666666\"))\nlehrender_marker(g, marker, aes(x = x, y = y)) +\n  guides(shape = guide_legend(title = NULL, order = 2))\n\n\n\n\n\n\n\n\nAbbildung 3: Selbsteinschätzung und Punkte im Wissenstest. Größere Punkte stehen für mehrere Personen."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "KI im Studium: Ergebnisse der Umfrage",
+    "section": "",
+    "text": "Im Dezember 2026 haben die Studierenden der Lehrveranstaltung „Erhebung, Analyse und Visualisierung digitaler Daten“ (EAVD) an einer Kurzumfrage teilgenommen. Gefragt wurde, wie sie digitale Lernangebote und KI-Werkzeuge im Studium nutzen und wie gut sie sich mit KI auskennen. Die Umfrage lief über das LimeSurvey der TU Bergakademie Freiberg und dauerte etwa zwölf Minuten."
+  },
+  {
+    "objectID": "index.html#stichprobe",
+    "href": "index.html#stichprobe",
+    "title": "KI im Studium: Ergebnisse der Umfrage",
+    "section": "Stichprobe",
+    "text": "Stichprobe\n38 Personen haben die Umfrage begonnen, 34 haben sie abgeschlossen. Ausgewertet werden nur die abgeschlossenen Fragebögen.\n\n\nCode\nperson |&gt;\n  count(Studiengang = studiengang_gruppe, name = \"Personen\") |&gt;\n  arrange(desc(Personen)) |&gt;\n  mutate(Anteil = prozent(Personen / sum(Personen))) |&gt;\n  knitr::kable()\n\n\n\n\nTabelle 1: Teilnehmende nach Studiengang. Studiengänge mit weniger als fünf Personen sind zusammengefasst.\n\n\n\n\n\n\nStudiengang\nPersonen\nAnteil\n\n\n\n\nDiplom Geoingenieurwesen\n14\n41 %\n\n\nweitere Bachelor\n14\n41 %\n\n\nweitere Diplom und andere\n6\n18 %\n\n\n\n\n\n\n\n\n\n\nCode\nperson |&gt;\n  count(Fachsemester = semester, name = \"Personen\") |&gt;\n  mutate(Anteil = prozent(Personen / sum(Personen))) |&gt;\n  knitr::kable()\n\n\n\n\nTabelle 2: Teilnehmende nach Fachsemester\n\n\n\n\n\n\nFachsemester\nPersonen\nAnteil\n\n\n\n\n1. oder 2.\n13\n38 %\n\n\n3. oder 4.\n15\n44 %\n\n\n5. und höher\n6\n18 %"
+  },
+  {
+    "objectID": "index.html#aufbau-der-umfrage",
+    "href": "index.html#aufbau-der-umfrage",
+    "title": "KI im Studium: Ergebnisse der Umfrage",
+    "section": "Aufbau der Umfrage",
+    "text": "Aufbau der Umfrage\n\n\n\n\n\n\n\n\nBlock\nInhalt\nQuelle\n\n\n\n\nDigitale Lehre\nNutzung digitaler Lernangebote, fünf Aussagen\nPre-Umfrage des Projekts Gruppenarbeit 2.0 (2022), Wortlaut angepasst\n\n\nKI-Nutzung\nHäufigkeit, Zwecke, Umgang mit KI-Antworten\neigene Fragen\n\n\nSelbsteinschätzung\nMAILS-S, acht Aussagen, Skala 0 bis 10\nKoch et al. (2024), ohne die beiden Aussagen zu „Create AI“\n\n\nWissenstest\nAILIT-S, zehn Aufgaben\nHornberger et al. (2025)\n\n\n\nDie Aussagen innerhalb der Selbsteinschätzung und die Aufgaben des Wissenstests wurden jeder Person in zufälliger Reihenfolge gezeigt."
+  },
+  {
+    "objectID": "index.html#vergleich-mit-dem-lehrenden",
+    "href": "index.html#vergleich-mit-dem-lehrenden",
+    "title": "KI im Studium: Ergebnisse der Umfrage",
+    "section": "Vergleich mit dem Lehrenden",
+    "text": "Vergleich mit dem Lehrenden\nVolker Göhler hat dieselben Fragen beantwortet. Seine Antwort ist in den Grafiken als dunkle Raute ◆ eingezeichnet."
+  },
+  {
+    "objectID": "index.html#datenschutz",
+    "href": "index.html#datenschutz",
+    "title": "KI im Studium: Ergebnisse der Umfrage",
+    "section": "Datenschutz",
+    "text": "Datenschutz\nDie Umfrage war freiwillig und anonym. Gespeichert wurden weder Namen noch E-Mail- oder IP-Adressen. Diese Seite zeigt nur zusammengefasste Ergebnisse. Gruppen mit weniger als fünf Personen werden nicht einzeln ausgewiesen, Zeitstempel und Freitextantworten werden nicht veröffentlicht. Der Datensatz selbst ist nicht Teil dieser Seite."
+  },
+  {
+    "objectID": "index.html#quellen",
+    "href": "index.html#quellen",
+    "title": "KI im Studium: Ergebnisse der Umfrage",
+    "section": "Quellen",
+    "text": "Quellen\n\nKoch, M. J., Carolus, A., Wienrich, C. & Latoschik, M. E. (2024). Meta AI literacy scale: Further validation and development of a short version. Heliyon, 10(21). https://doi.org/10.1016/j.heliyon.2024.e39686\nHornberger, M., Bewersdorff, A., Schiff, D. S. & Nerdel, C. (2025). Development and validation of a short AI literacy test (AILIT-S) for university students. Computers in Human Behavior: Artificial Humans. https://doi.org/10.1016/j.chbah.2025.100176"
+  },
+  {
+    "objectID": "digitale-lehre.html",
+    "href": "digitale-lehre.html",
+    "title": "Digitale Lehre",
+    "section": "",
+    "text": "Die Fragen stammen aus der Pre-Umfrage des Projekts Gruppenarbeit 2.0 von 2022. Der Wortlaut spricht hier von „digitalen Angeboten“ statt von „E-Learning-Angeboten“. Ein Vergleich mit 2022 ist deshalb nur eingeschränkt möglich."
+  },
+  {
+    "objectID": "digitale-lehre.html#zeit-mit-digitalen-lernangeboten",
+    "href": "digitale-lehre.html#zeit-mit-digitalen-lernangeboten",
+    "title": "Digitale Lehre",
+    "section": "Zeit mit digitalen Lernangeboten",
+    "text": "Zeit mit digitalen Lernangeboten\n\n\nCode\nkategorie_plot(dl_stunden, stunden, \"DL05\", DL_STUNDEN, \"Anteil der Teilnehmenden\")\n\n\n\n\n\n\n\n\nAbbildung 1: Wie viele Stunden nutzt du täglich, ganz allgemein, digitale Lernangebote (z. B. Lernvideos, Online-Kurse, Lern-Apps)?"
+  },
+  {
+    "objectID": "digitale-lehre.html#einstellung-zu-digitalen-angeboten",
+    "href": "digitale-lehre.html#einstellung-zu-digitalen-angeboten",
+    "title": "Digitale Lehre",
+    "section": "Einstellung zu digitalen Angeboten",
+    "text": "Einstellung zu digitalen Angeboten\n\n\nCode\nlikert_plot(dl)\n\n\n\n\n\n\n\n\nAbbildung 2: Zustimmung zu den Aussagen über digitale Angebote, sortiert nach Zustimmung\n\n\n\n\n\n\n\nCode\nknitr::kable(likert_tabelle(dl))\n\n\n\n\nTabelle 1: Anteile je Aussage\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAussage\nn\nstimme nicht zu\nstimme eher nicht zu\nstimme eher zu\nstimme voll zu\n\n\n\n\nDie digitalen Angebote der Lehrenden bereichern die Präsenzlehre.\n34\n0 %\n18 %\n68 %\n15 %\n\n\nDie digitalen Angebote der Lehrenden im Rahmen meines Studiums sind interessant.\n34\n0 %\n9 %\n74 %\n18 %\n\n\nIch bevorzuge interaktive digitale Angebote gegenüber solchen, die nur Wissen darstellen.\n34\n3 %\n21 %\n24 %\n53 %\n\n\nIch nutze im Rahmen meines Studiums gerne frei zugängliche digitale Lernangebote.\n34\n0 %\n21 %\n35 %\n44 %\n\n\nIch würde mir wünschen, dass die Lehrenden mehr digitale Angebote entwickeln.\n34\n3 %\n15 %\n53 %\n29 %"
+  },
+  {
+    "objectID": "ki-nutzung.html",
+    "href": "ki-nutzung.html",
+    "title": "KI-Nutzung im Studium",
+    "section": "",
+    "text": "Code\nkategorie_plot(ki_nutzung, haeufigkeit, \"KIN01\", KI_HAEUFIGKEIT, \"Anteil der Teilnehmenden\")\n\n\n\n\n\n\n\n\nAbbildung 1: Wie oft nutzt du KI-Werkzeuge (ChatGPT, Gemini, Copilot, DeepL und ähnliche) für dein Studium?\n\n\n\n\n\nWer „nie“ angegeben hat, hat die folgenden Fragen nicht gesehen. Sie beziehen sich auf die 34 Personen, die KI-Werkzeuge nutzen."
+  },
+  {
+    "objectID": "ki-nutzung.html#wie-oft",
+    "href": "ki-nutzung.html#wie-oft",
+    "title": "KI-Nutzung im Studium",
+    "section": "",
+    "text": "Code\nkategorie_plot(ki_nutzung, haeufigkeit, \"KIN01\", KI_HAEUFIGKEIT, \"Anteil der Teilnehmenden\")\n\n\n\n\n\n\n\n\nAbbildung 1: Wie oft nutzt du KI-Werkzeuge (ChatGPT, Gemini, Copilot, DeepL und ähnliche) für dein Studium?\n\n\n\n\n\nWer „nie“ angegeben hat, hat die folgenden Fragen nicht gesehen. Sie beziehen sich auf die 34 Personen, die KI-Werkzeuge nutzen."
+  },
+  {
+    "objectID": "ki-nutzung.html#wofür",
+    "href": "ki-nutzung.html#wofür",
+    "title": "KI-Nutzung im Studium",
+    "section": "Wofür",
+    "text": "Wofür\n\n\nCode\nzwecke &lt;- kiz |&gt;\n  group_by(item, zweck) |&gt;\n  summarise(anteil = mean(gewaehlt), n = sum(gewaehlt), .groups = \"drop\") |&gt;\n  mutate(zweck = fct_reorder(zweck, anteil))\nmarker &lt;- zwecke |&gt; filter(lehrender_wert(item) %in% \"Y\") |&gt; mutate(x = anteil / 2)\ng &lt;- ggplot(zwecke, aes(x = anteil, y = zweck)) +\n  geom_col(fill = FARBE, width = 0.7) +\n  geom_text(aes(label = n), hjust = -0.4, size = 3.5, colour = \"#666666\") +\n  scale_x_continuous(labels = scales::label_percent(suffix = \" %\"), limits = c(0, 1.05)) +\n  labs(x = \"Anteil der KI-Nutzenden\", y = NULL)\nlehrender_marker(g, marker, aes(x = x, y = zweck))\n\n\n\n\n\n\n\n\nAbbildung 2: Wofür nutzt du KI-Werkzeuge im Studium? Mehrfachauswahl, Anteil der KI-Nutzenden"
+  },
+  {
+    "objectID": "ki-nutzung.html#umgang-mit-ki-antworten",
+    "href": "ki-nutzung.html#umgang-mit-ki-antworten",
+    "title": "KI-Nutzung im Studium",
+    "section": "Umgang mit KI-Antworten",
+    "text": "Umgang mit KI-Antworten\nDie Aussagen zum Widersprechen und zum Entscheiden über Vorschläge sind selbst formuliert und nicht validiert. Sie werden deshalb einzeln betrachtet.\n\n\nCode\nlikert_plot(kh)\n\n\n\n\n\n\n\n\nAbbildung 3: Zustimmung zu den Aussagen über den Umgang mit KI, sortiert nach Zustimmung\n\n\n\n\n\n\n\nCode\nknitr::kable(likert_tabelle(kh))\n\n\n\n\nTabelle 1: Anteile je Aussage\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAussage\nn\nstimme nicht zu\nstimme eher nicht zu\nstimme eher zu\nstimme voll zu\n\n\n\n\nBei der Arbeit mit KI entscheide ich, welche ihrer Vorschläge ich übernehme.\n34\n0 %\n3 %\n24 %\n74 %\n\n\nIch prüfe, ob die Antworten einer KI fachlich stimmen.\n34\n3 %\n24 %\n47 %\n26 %\n\n\nMir ist klar, wann ich KI in meinen Lehrveranstaltungen nutzen darf und wann nicht.\n34\n9 %\n26 %\n35 %\n29 %\n\n\nWenn ich eine Antwort der KI für falsch halte, widerspreche ich ihr.\n34\n6 %\n12 %\n32 %\n50 %"
+  },
+  {
+    "objectID": "code.html",
+    "href": "code.html",
+    "title": "Auswertungscode",
+    "section": "",
+    "text": "Alle Seiten laden diese Datei. Sie liest den LimeSurvey-Export, entfernt Zeitstempel und Freitexte, fasst kleine Gruppen zusammen und berechnet die Kennwerte. Der Datensatz selbst liegt nicht im Repository."
+  },
+  {
+    "objectID": "mails.html",
+    "href": "mails.html",
+    "title": "Selbsteinschätzung (MAILS-S)",
+    "section": "",
+    "text": "Die Meta AI Literacy Scale in der Kurzform (MAILS-S) fragt nach der eigenen Einschätzung: „Wie gut kannst du …?“ Jede Aussage wird auf einer Skala von 0 (Fähigkeit gar nicht oder kaum ausgeprägt) bis 10 (sehr gut oder nahezu perfekt ausgeprägt) beantwortet. Die beiden Aussagen zum Erstellen eigener KI-Anwendungen („Create AI“) waren nicht Teil dieser Umfrage."
+  },
+  {
+    "objectID": "mails.html#drei-bereiche",
+    "href": "mails.html#drei-bereiche",
+    "title": "Selbsteinschätzung (MAILS-S)",
+    "section": "Drei Bereiche",
+    "text": "Drei Bereiche\nDie acht Aussagen bilden drei Bereiche. AI Literacy umfasst Erkennen, Verstehen, Anwenden und ethisches Abwägen. AI Self-Efficacy beschreibt das Zutrauen, mit neuen und schwierigen KI-Aufgaben zurechtzukommen. AI Self-Competency beschreibt den Umgang mit eigenen Gefühlen und mit Beeinflussung durch KI. Der Wert eines Bereichs ist der Mittelwert seiner Aussagen.\n\n\nCode\nmittel &lt;- mails_person |&gt; group_by(bereich) |&gt; summarise(m = mean(wert), .groups = \"drop\")\nmarker &lt;- lehrender_mails |&gt; group_by(bereich) |&gt; summarise(x = mean(wert), .groups = \"drop\")\ng &lt;- ggplot(mails_person, aes(x = wert, y = bereich)) +\n  geom_jitter(height = 0.15, width = 0, colour = \"#9c9c9c\", size = 2, alpha = 0.8, seed = 1) +\n  geom_point(data = mittel, aes(x = m, y = bereich), shape = 124, size = 10,\n             colour = FARBE, inherit.aes = FALSE) +\n  scale_x_continuous(limits = c(0, 10), breaks = 0:10) +\n  labs(x = \"Selbsteinschätzung (0 bis 10)\", y = NULL)\nlehrender_marker(g, marker, aes(x = x, y = bereich))\n\n\n\n\n\n\n\n\nAbbildung 1: Werte je Bereich. Jeder graue Punkt ist eine Person, der blaue Strich der Mittelwert.\n\n\n\n\n\n\n\nCode\nmails_person |&gt;\n  group_by(Bereich = bereich) |&gt;\n  summarise(n = n(), Mittelwert = zahl(mean(wert)), SD = zahl(sd(wert)),\n            Median = zahl(median(wert)), .groups = \"drop\") |&gt;\n  knitr::kable()\n\n\n\n\nTabelle 1: Kennwerte je Bereich\n\n\n\n\n\n\nBereich\nn\nMittelwert\nSD\nMedian\n\n\n\n\nAI Literacy\n34\n6,6\n1,4\n6,9\n\n\nAI Self-Competency\n34\n7,5\n1,5\n7,5\n\n\nAI Self-Efficacy\n34\n5,9\n2,2\n5,5"
+  },
+  {
+    "objectID": "mails.html#einzelne-aussagen",
+    "href": "mails.html#einzelne-aussagen",
+    "title": "Selbsteinschätzung (MAILS-S)",
+    "section": "Einzelne Aussagen",
+    "text": "Einzelne Aussagen\n\n\nCode\nitems &lt;- mails |&gt;\n  group_by(item, text, bereich) |&gt;\n  summarise(m = mean(wert), q1 = quantile(wert, 0.25), q3 = quantile(wert, 0.75), .groups = \"drop\") |&gt;\n  mutate(label = fct_reorder(str_wrap(text, 50), m))\nmarker &lt;- items |&gt; inner_join(select(lehrender_mails, item, x = wert), by = \"item\")\ng &lt;- ggplot(items, aes(y = label)) +\n  geom_linerange(aes(xmin = q1, xmax = q3), colour = \"#b6d5f8\", linewidth = 4) +\n  geom_point(aes(x = m), colour = FARBE, size = 3) +\n  scale_x_continuous(limits = c(0, 10), breaks = 0:10) +\n  labs(x = \"Selbsteinschätzung (0 bis 10)\", y = NULL)\nlehrender_marker(g, marker, aes(x = x, y = label))\n\n\n\n\n\n\n\n\nAbbildung 2: Mittelwert je Aussage mit dem Bereich, in dem die mittlere Hälfte der Antworten liegt"
+  }
+]
