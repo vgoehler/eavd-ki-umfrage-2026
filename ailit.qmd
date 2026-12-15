@@ -8,6 +8,7 @@ source("R/daten.R")
 punkte_lehrender <- lehrender_zahl("AILIT")
 vergleich <- ailit_person |> inner_join(mails_gesamt, by = "person")
 r_s <- suppressWarnings(cor.test(vergleich$mails, vergleich$punkte, method = "spearman", exact = FALSE))
+r_s_ki <- tanh(atanh(r_s$estimate) + c(-1, 1) * qnorm(0.975) / sqrt(nrow(vergleich) - 3))
 ```
 
 Der AILIT-S ist die Kurzform des KI-Wissenstests der TU München. Er hat zehn Aufgaben, jede ist richtig oder falsch. Der Testwert ist die Zahl der richtig gelösten Aufgaben. Die Sortieraufgabe (Nr. 5) zählt nur, wenn alle fünf Schritte an der richtigen Stelle stehen.
@@ -50,7 +51,7 @@ ggplot(aufgaben, aes(x = anteil, y = thema)) +
 
 ## Selbsteinschätzung und Wissen
 
-Hier steht die Selbsteinschätzung (Mittelwert über alle acht MAILS-S-Aussagen) neben den Punkten im Wissenstest. Die Rangkorrelation nach Spearman beträgt ρ = `r zahl(r_s$estimate, 2)` (n = `r nrow(vergleich)`, p = `r zahl(r_s$p.value, 2)`).
+Hier steht die Selbsteinschätzung (Mittelwert über alle acht MAILS-S-Aussagen) neben den Punkten im Wissenstest. Die Rangkorrelation nach Spearman beträgt ρ = `r zahl(r_s$estimate, 2)` (95-%-Konfidenzintervall `r zahl(r_s_ki[1], 2)` bis `r zahl(r_s_ki[2], 2)`, n = `r nrow(vergleich)`, p = `r zahl(r_s$p.value, 2)`). Der Wert beschreibt die Gruppe in dieser Veranstaltung. Das Intervall reicht von einem starken bis zu einem kaum vorhandenen Zusammenhang, und der kurze Wissenstest misst bei zehn Aufgaben recht ungenau.
 
 ```{r}
 #| label: fig-vergleich
