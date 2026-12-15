@@ -1,0 +1,58 @@
+---
+title: "KI im Studium: Ergebnisse der Umfrage"
+subtitle: "Lehrveranstaltung EAVD, Dezember 2026"
+---
+
+```{r}
+#| include: false
+source("R/daten.R")
+```
+
+Im Dezember 2026 haben die Studierenden der Lehrveranstaltung „Erhebung, Analyse und Visualisierung digitaler Daten“ (EAVD) an einer Kurzumfrage teilgenommen. Gefragt wurde, wie sie digitale Lernangebote und KI-Werkzeuge im Studium nutzen und wie gut sie sich mit KI auskennen. Die Umfrage lief über das LimeSurvey der TU Bergakademie Freiberg und dauerte etwa zwölf Minuten.
+
+## Stichprobe
+
+`r n_gestartet` Personen haben die Umfrage begonnen, `r n` haben sie abgeschlossen. Ausgewertet werden nur die abgeschlossenen Fragebögen.
+
+```{r}
+#| label: tbl-studiengang
+#| tbl-cap: "Teilnehmende nach Studiengang. Studiengänge mit weniger als fünf Personen sind zusammengefasst."
+person |>
+  count(Studiengang = studiengang_gruppe, name = "Personen") |>
+  arrange(desc(Personen)) |>
+  mutate(Anteil = prozent(Personen / sum(Personen))) |>
+  knitr::kable()
+```
+
+```{r}
+#| label: tbl-semester
+#| tbl-cap: "Teilnehmende nach Fachsemester"
+person |>
+  count(Fachsemester = semester, name = "Personen") |>
+  mutate(Anteil = prozent(Personen / sum(Personen))) |>
+  knitr::kable()
+```
+
+## Aufbau der Umfrage
+
+| Block | Inhalt | Quelle |
+|---|---|---|
+| Digitale Lehre | Nutzung digitaler Lernangebote, fünf Aussagen | Pre-Umfrage des Projekts Gruppenarbeit 2.0 (2022), Wortlaut angepasst |
+| KI-Nutzung | Häufigkeit, Zwecke, Umgang mit KI-Antworten | eigene Fragen |
+| Selbsteinschätzung | MAILS-S, acht Aussagen, Skala 0 bis 10 | Koch et al. (2024), ohne die beiden Aussagen zu „Create AI“ |
+| Wissenstest | AILIT-S, zehn Aufgaben | Hornberger et al. (2025) |
+
+Die Aussagen innerhalb der Selbsteinschätzung und die Aufgaben des Wissenstests wurden jeder Person in zufälliger Reihenfolge gezeigt.
+
+## Vergleich mit dem Lehrenden
+
+`r LEHRENDER_NAME` hat dieselben Fragen beantwortet. Seine Antwort ist in den Grafiken als dunkle Raute ◆ eingezeichnet.
+
+## Datenschutz
+
+Die Umfrage war freiwillig und anonym. Gespeichert wurden weder Namen noch E-Mail- oder IP-Adressen. Diese Seite zeigt nur zusammengefasste Ergebnisse. Gruppen mit weniger als fünf Personen werden nicht einzeln ausgewiesen, Zeitstempel und Freitextantworten werden nicht veröffentlicht. Der Datensatz selbst ist nicht Teil dieser Seite.
+
+## Quellen
+
+- Koch, M. J., Carolus, A., Wienrich, C. & Latoschik, M. E. (2024). Meta AI literacy scale: Further validation and development of a short version. *Heliyon, 10*(21). <https://doi.org/10.1016/j.heliyon.2024.e39686>
+- Hornberger, M., Bewersdorff, A., Schiff, D. S. & Nerdel, C. (2025). Development and validation of a short AI literacy test (AILIT-S) for university students. *Computers in Human Behavior: Artificial Humans*. <https://doi.org/10.1016/j.chbah.2025.100176>

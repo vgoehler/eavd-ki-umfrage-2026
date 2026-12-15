@@ -1,0 +1,29 @@
+item,wert,text,optionen
+DL05,,Stunden täglich mit digitalen Lernangeboten,"1 = keine, 2 = weniger als 1 Stunde, 3 = 1 bis 3 Stunden, 4 = 3 bis 5 Stunden, 5 = mehr als 5 Stunden, 9 = kann ich nicht sagen"
+DL13,,Ich nutze im Rahmen meines Studiums gerne frei zugängliche digitale Lernangebote.,"1 = stimme nicht zu, 2 = stimme eher nicht zu, 3 = stimme eher zu, 4 = stimme voll zu"
+DL14,,Die digitalen Angebote der Lehrenden im Rahmen meines Studiums sind interessant.,"1 = stimme nicht zu, 2 = stimme eher nicht zu, 3 = stimme eher zu, 4 = stimme voll zu"
+DL15,,Die digitalen Angebote der Lehrenden bereichern die Präsenzlehre.,"1 = stimme nicht zu, 2 = stimme eher nicht zu, 3 = stimme eher zu, 4 = stimme voll zu"
+DL16,,"Ich würde mir wünschen, dass die Lehrenden mehr digitale Angebote entwickeln.","1 = stimme nicht zu, 2 = stimme eher nicht zu, 3 = stimme eher zu, 4 = stimme voll zu"
+DL18,,"Ich bevorzuge interaktive digitale Angebote gegenüber solchen, die nur Wissen darstellen.","1 = stimme nicht zu, 2 = stimme eher nicht zu, 3 = stimme eher zu, 4 = stimme voll zu"
+KIN01,,Wie oft nutzt du KI-Werkzeuge für dein Studium bzw. deine Arbeit?,"1 = nie, 2 = seltener als monatlich, 3 = monatlich, 4 = wöchentlich, 5 = täglich"
+Z01,,Nutzung für: Inhalte erklären lassen,"Y = ja, leer = nein"
+Z02,,Nutzung für: Übungsaufgaben lösen,"Y = ja, leer = nein"
+Z03,,Nutzung für: Prüfungsvorbereitung,"Y = ja, leer = nein"
+Z04,,Nutzung für: Texte schreiben oder überarbeiten,"Y = ja, leer = nein"
+Z05,,Nutzung für: Übersetzen,"Y = ja, leer = nein"
+Z06,,Nutzung für: Daten auswerten oder Diagramme erstellen,"Y = ja, leer = nein"
+Z07,,Nutzung für: Code schreiben,"Y = ja, leer = nein"
+Z08,,Nutzung für: Recherche,"Y = ja, leer = nein"
+KH03,,"Ich prüfe, ob die Antworten einer KI fachlich stimmen.","1 = stimme nicht zu, 2 = stimme eher nicht zu, 3 = stimme eher zu, 4 = stimme voll zu"
+KH04,,"Mir ist klar, wann ich KI in meinen Lehrveranstaltungen nutzen darf und wann nicht.","1 = stimme nicht zu, 2 = stimme eher nicht zu, 3 = stimme eher zu, 4 = stimme voll zu"
+KH05,,"Wenn ich eine Antwort der KI für falsch halte, widerspreche ich ihr.","1 = stimme nicht zu, 2 = stimme eher nicht zu, 3 = stimme eher zu, 4 = stimme voll zu"
+KH06,,"Bei der Arbeit mit KI entscheide ich, welche ihrer Vorschläge ich übernehme.","1 = stimme nicht zu, 2 = stimme eher nicht zu, 3 = stimme eher zu, 4 = stimme voll zu"
+M01,,"Ich kann erkennen, ob ich es mit einer Anwendung zu tun habe, die auf KI basiert.",0 bis 10
+M03,,"Obwohl es häufig neue KI-Anwendungen gibt, gelingt es mir, mein Wissen und meine Fähigkeiten aktuell zu halten.",0 bis 10
+M04,,"Ich kann damit umgehen, wenn mich Interaktionen mit KI frustrieren oder ängstigen.",0 bis 10
+M05,,"Ich kann abwägen, welche Konsequenzen die Nutzung von KI für die Gesellschaft hat.",0 bis 10
+M07,,"Ich kann KI sinnvoll einsetzen, um meine Ziele zu erreichen.",0 bis 10
+M08,,Auch anstrengende und komplizierte Aufgaben bei der Zusammenarbeit mit künstlicher Intelligenz kann ich in der Regel gut lösen.,0 bis 10
+M09,,"Ich kann verhindern, dass KI mich in meinen Entscheidungen beeinflusst.",0 bis 10
+M10,,"Ich kann einschätzen, welche Vor- und Nachteile der Einsatz einer KI mit sich bringt.",0 bis 10
+AILIT,,Punkte im AILIT-S (0 bis 10),0 bis 10

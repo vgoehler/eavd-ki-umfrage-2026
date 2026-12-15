@@ -1,0 +1,8 @@
+---
+title: "Auswertungscode"
+---
+
+Alle Seiten laden diese Datei. Sie liest den LimeSurvey-Export, entfernt Zeitstempel und Freitexte, fasst kleine Gruppen zusammen und berechnet die Kennwerte. Der Datensatz selbst liegt nicht im Repository.
+
+```{.r include="R/daten.R"}
+```

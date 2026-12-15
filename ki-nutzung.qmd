@@ -1,0 +1,56 @@
+---
+title: "KI-Nutzung im Studium"
+---
+
+```{r}
+#| include: false
+source("R/daten.R")
+nutzer <- n_distinct(kiz$person)
+```
+
+## Wie oft
+
+```{r}
+#| label: fig-kin
+#| fig-cap: "Wie oft nutzt du KI-Werkzeuge (ChatGPT, Gemini, Copilot, DeepL und ähnliche) für dein Studium?"
+#| fig-height: 3.5
+kategorie_plot(ki_nutzung, haeufigkeit, "KIN01", KI_HAEUFIGKEIT, "Anteil der Teilnehmenden")
+```
+
+Wer „nie“ angegeben hat, hat die folgenden Fragen nicht gesehen. Sie beziehen sich auf die `r nutzer` Personen, die KI-Werkzeuge nutzen.
+
+## Wofür
+
+```{r}
+#| label: fig-kiz
+#| fig-cap: "Wofür nutzt du KI-Werkzeuge im Studium? Mehrfachauswahl, Anteil der KI-Nutzenden"
+#| fig-height: 4
+zwecke <- kiz |>
+  group_by(item, zweck) |>
+  summarise(anteil = mean(gewaehlt), n = sum(gewaehlt), .groups = "drop") |>
+  mutate(zweck = fct_reorder(zweck, anteil))
+marker <- zwecke |> filter(lehrender_wert(item) %in% "Y") |> mutate(x = anteil / 2)
+g <- ggplot(zwecke, aes(x = anteil, y = zweck)) +
+  geom_col(fill = FARBE, width = 0.7) +
+  geom_text(aes(label = n), hjust = -0.4, size = 3.5, colour = "#666666") +
+  scale_x_continuous(labels = scales::label_percent(suffix = " %"), limits = c(0, 1.05)) +
+  labs(x = "Anteil der KI-Nutzenden", y = NULL)
+lehrender_marker(g, marker, aes(x = x, y = zweck))
+```
+
+## Umgang mit KI-Antworten
+
+Die Aussagen zum Widersprechen und zum Entscheiden über Vorschläge sind selbst formuliert und nicht validiert. Sie werden deshalb einzeln betrachtet.
+
+```{r}
+#| label: fig-kh
+#| fig-cap: "Zustimmung zu den Aussagen über den Umgang mit KI, sortiert nach Zustimmung"
+#| fig-height: 4.5
+likert_plot(kh)
+```
+
+```{r}
+#| label: tbl-kh
+#| tbl-cap: "Anteile je Aussage"
+knitr::kable(likert_tabelle(kh))
+```

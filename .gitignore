@@ -1,0 +1,11 @@
+/.quarto/
+/_site/
+/_freeze/
+*_files/
+.Rhistory
+.Rproj.user/
+# raw data never goes into this repo
+*.csv
+!lehrender.csv
+
+**/*.quarto_ipynb

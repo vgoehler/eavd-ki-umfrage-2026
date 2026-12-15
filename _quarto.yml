@@ -1,0 +1,40 @@
+project:
+  type: website
+  output-dir: _site
+
+lang: de
+
+website:
+  title: "KI im Studium: Umfrage EAVD"
+  description: "Ergebnisse der Kurzumfrage in der Lehrveranstaltung EAVD, Dezember 2026"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Überblick
+      - href: digitale-lehre.qmd
+        text: Digitale Lehre
+      - href: ki-nutzung.qmd
+        text: KI-Nutzung
+      - href: mails.qmd
+        text: Selbsteinschätzung
+      - href: ailit.qmd
+        text: Wissenstest
+      - href: code.qmd
+        text: Auswertungscode
+  page-footer:
+    center: "TU Bergakademie Freiberg, Institut für Informatik. Nur zusammengefasste Ergebnisse, keine Einzeldaten."
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true
+    code-summary: "Code"
+    fig-width: 8
+    fig-height: 4.5
+    fig-dpi: 150
+    df-print: kable
+
+execute:
+  warning: false
+  message: false

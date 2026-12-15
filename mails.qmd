@@ -1,0 +1,61 @@
+---
+title: "Selbsteinschätzung (MAILS-S)"
+---
+
+```{r}
+#| include: false
+source("R/daten.R")
+lehrender_mails <- MAILS_ITEMS |>
+  mutate(wert = lehrender_zahl(item)) |>
+  filter(!is.na(wert))
+```
+
+Die Meta AI Literacy Scale in der Kurzform (MAILS-S) fragt nach der eigenen Einschätzung: „Wie gut kannst du …?“ Jede Aussage wird auf einer Skala von 0 (Fähigkeit gar nicht oder kaum ausgeprägt) bis 10 (sehr gut oder nahezu perfekt ausgeprägt) beantwortet. Die beiden Aussagen zum Erstellen eigener KI-Anwendungen („Create AI“) waren nicht Teil dieser Umfrage.
+
+## Drei Bereiche
+
+Die acht Aussagen bilden drei Bereiche. AI Literacy umfasst Erkennen, Verstehen, Anwenden und ethisches Abwägen. AI Self-Efficacy beschreibt das Zutrauen, mit neuen und schwierigen KI-Aufgaben zurechtzukommen. AI Self-Competency beschreibt den Umgang mit eigenen Gefühlen und mit Beeinflussung durch KI. Der Wert eines Bereichs ist der Mittelwert seiner Aussagen.
+
+```{r}
+#| label: fig-mails-bereiche
+#| fig-cap: "Werte je Bereich. Jeder graue Punkt ist eine Person, der blaue Strich der Mittelwert."
+#| fig-height: 3.5
+mittel <- mails_person |> group_by(bereich) |> summarise(m = mean(wert), .groups = "drop")
+marker <- lehrender_mails |> group_by(bereich) |> summarise(x = mean(wert), .groups = "drop")
+g <- ggplot(mails_person, aes(x = wert, y = bereich)) +
+  geom_jitter(height = 0.15, width = 0, colour = "#9c9c9c", size = 2, alpha = 0.8, seed = 1) +
+  geom_point(data = mittel, aes(x = m, y = bereich), shape = 124, size = 10,
+             colour = FARBE, inherit.aes = FALSE) +
+  scale_x_continuous(limits = c(0, 10), breaks = 0:10) +
+  labs(x = "Selbsteinschätzung (0 bis 10)", y = NULL)
+lehrender_marker(g, marker, aes(x = x, y = bereich))
+```
+
+```{r}
+#| label: tbl-mails-bereiche
+#| tbl-cap: "Kennwerte je Bereich"
+mails_person |>
+  group_by(Bereich = bereich) |>
+  summarise(n = n(), Mittelwert = zahl(mean(wert)), SD = zahl(sd(wert)),
+            Median = zahl(median(wert)), .groups = "drop") |>
+  knitr::kable()
+```
+
+## Einzelne Aussagen
+
+```{r}
+#| label: fig-mails-items
+#| fig-cap: "Mittelwert je Aussage mit dem Bereich, in dem die mittlere Hälfte der Antworten liegt"
+#| fig-height: 5.5
+items <- mails |>
+  group_by(item, text, bereich) |>
+  summarise(m = mean(wert), q1 = quantile(wert, 0.25), q3 = quantile(wert, 0.75), .groups = "drop") |>
+  mutate(label = fct_reorder(str_wrap(text, 50), m))
+marker <- items |> inner_join(select(lehrender_mails, item, x = wert), by = "item")
+g <- ggplot(items, aes(y = label)) +
+  geom_linerange(aes(xmin = q1, xmax = q3), colour = "#b6d5f8", linewidth = 4) +
+  geom_point(aes(x = m), colour = FARBE, size = 3) +
+  scale_x_continuous(limits = c(0, 10), breaks = 0:10) +
+  labs(x = "Selbsteinschätzung (0 bis 10)", y = NULL)
+lehrender_marker(g, marker, aes(x = x, y = label))
+```

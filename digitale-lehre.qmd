@@ -1,0 +1,34 @@
+---
+title: "Digitale Lehre"
+---
+
+```{r}
+#| include: false
+source("R/daten.R")
+```
+
+Die Fragen stammen aus der Pre-Umfrage des Projekts Gruppenarbeit 2.0 von 2022. Der Wortlaut spricht hier von „digitalen Angeboten“ statt von „E-Learning-Angeboten“. Ein Vergleich mit 2022 ist deshalb nur eingeschränkt möglich.
+
+## Zeit mit digitalen Lernangeboten
+
+```{r}
+#| label: fig-dl-stunden
+#| fig-cap: "Wie viele Stunden nutzt du täglich, ganz allgemein, digitale Lernangebote (z. B. Lernvideos, Online-Kurse, Lern-Apps)?"
+#| fig-height: 3.5
+kategorie_plot(dl_stunden, stunden, "DL05", DL_STUNDEN, "Anteil der Teilnehmenden")
+```
+
+## Einstellung zu digitalen Angeboten
+
+```{r}
+#| label: fig-dl
+#| fig-cap: "Zustimmung zu den Aussagen über digitale Angebote, sortiert nach Zustimmung"
+#| fig-height: 5
+likert_plot(dl)
+```
+
+```{r}
+#| label: tbl-dl
+#| tbl-cap: "Anteile je Aussage"
+knitr::kable(likert_tabelle(dl))
+```

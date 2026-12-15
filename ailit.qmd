@@ -1,0 +1,71 @@
+---
+title: "Wissenstest (AILIT-S)"
+---
+
+```{r}
+#| include: false
+source("R/daten.R")
+punkte_lehrender <- lehrender_zahl("AILIT")
+vergleich <- ailit_person |> inner_join(mails_gesamt, by = "person")
+r_s <- suppressWarnings(cor.test(vergleich$mails, vergleich$punkte, method = "spearman", exact = FALSE))
+```
+
+Der AILIT-S ist die Kurzform des KI-Wissenstests der TU München. Er hat zehn Aufgaben, jede ist richtig oder falsch. Der Testwert ist die Zahl der richtig gelösten Aufgaben. Die Sortieraufgabe (Nr. 5) zählt nur, wenn alle fünf Schritte an der richtigen Stelle stehen.
+
+## Punkte
+
+Im Mittel wurden `r zahl(mean(ailit_person$punkte))` von 10 Aufgaben gelöst (Median `r zahl(median(ailit_person$punkte))`, Spannweite `r min(ailit_person$punkte)` bis `r max(ailit_person$punkte)`).
+
+```{r}
+#| label: fig-ailit-punkte
+#| fig-cap: "Verteilung der Punkte im Wissenstest"
+#| fig-height: 3.5
+verteilung <- ailit_person |> count(punkte) |> tidyr::complete(punkte = 0:10, fill = list(n = 0))
+marker <- tibble(x = punkte_lehrender, y = 0) |> filter(!is.na(x))
+g <- ggplot(verteilung, aes(x = punkte, y = n)) +
+  geom_col(fill = FARBE, width = 0.8) +
+  scale_x_continuous(breaks = 0:10) +
+  scale_y_continuous(breaks = scales::breaks_pretty()) +
+  labs(x = "richtig gelöste Aufgaben", y = "Personen") +
+  theme(panel.grid.major.y = element_line(colour = "#efefef"), panel.grid.major.x = element_blank())
+lehrender_marker(g, marker, aes(x = x, y = y))
+```
+
+## Aufgaben
+
+```{r}
+#| label: fig-ailit-aufgaben
+#| fig-cap: "Anteil richtiger Lösungen je Aufgabe"
+#| fig-height: 4.5
+aufgaben <- ailit |>
+  group_by(thema) |>
+  summarise(anteil = mean(richtig), n = sum(richtig), .groups = "drop") |>
+  mutate(thema = fct_rev(thema))
+ggplot(aufgaben, aes(x = anteil, y = thema)) +
+  geom_col(fill = FARBE, width = 0.7) +
+  geom_text(aes(label = prozent(anteil)), hjust = -0.2, size = 3.5, colour = "#666666") +
+  scale_x_continuous(labels = scales::label_percent(suffix = " %"), limits = c(0, 1.1)) +
+  labs(x = "Anteil richtig", y = NULL)
+```
+
+## Selbsteinschätzung und Wissen
+
+Hier steht die Selbsteinschätzung (Mittelwert über alle acht MAILS-S-Aussagen) neben den Punkten im Wissenstest. Die Rangkorrelation nach Spearman beträgt ρ = `r zahl(r_s$estimate, 2)` (n = `r nrow(vergleich)`, p = `r zahl(r_s$p.value, 2)`).
+
+```{r}
+#| label: fig-vergleich
+#| fig-cap: "Selbsteinschätzung und Punkte im Wissenstest. Größere Punkte stehen für mehrere Personen."
+#| fig-height: 4.5
+marker <- tibble(x = mean(lehrender_zahl(MAILS_ITEMS$item)), y = punkte_lehrender) |>
+  filter(!is.na(x), !is.na(y))
+g <- ggplot(vergleich, aes(x = mails, y = punkte)) +
+  geom_count(colour = FARBE, alpha = 0.8) +
+  scale_size_area(max_size = 7, breaks = 1:3, name = "Personen") +
+  scale_x_continuous(limits = c(0, 10), breaks = 0:10) +
+  scale_y_continuous(limits = c(0, 10), breaks = 0:10) +
+  labs(x = "Selbsteinschätzung MAILS-S (0 bis 10)", y = "Punkte im Wissenstest (0 bis 10)") +
+  theme(panel.grid.major.y = element_line(colour = "#efefef"),
+        legend.title = element_text(colour = "#666666"))
+lehrender_marker(g, marker, aes(x = x, y = y)) +
+  guides(shape = guide_legend(title = NULL, order = 2))
+```
